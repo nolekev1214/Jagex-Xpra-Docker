@@ -1,0 +1,33 @@
+kind: ZarfPackageConfig
+metadata:
+  name: jamflex
+  version: 0.1.0
+  description: |
+    "A Zarf Package that deploys the Jagex Launcher with Runelite and HDOS"
+
+variables:
+  - name: XPRA_PASSWORD
+    description: The password used to login to the xpra portal
+    default: OSRS
+    prompt: true
+    sensitive: true
+  - name: JAMFLEX_NODEPORT_PORT
+    description: The port used to connect to the xpra instance
+    prompt: true
+
+components:
+  - name: jamflex
+    required: true
+    charts:
+      - name: jamflex
+        version: 0.1.0
+        namespace: jamflex
+        valuesFiles:
+          - values.yaml
+    images:
+      - ghcr.io/nolekev1214/jamflex:0.1.0
+    manifests:
+      - name: deployment
+        namespace: jamflex
+        files:
+          - deployment.yaml

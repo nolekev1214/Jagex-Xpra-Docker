@@ -1,0 +1,5 @@
+jamflexPassword: ###ZARF_VAR_XPRA_PASSWORD###
+jamflexNodePort: ###ZARF_VAR_JAMFLEX_NODEPORT_PORT###
+
+service:
+  type: ClusterIP
