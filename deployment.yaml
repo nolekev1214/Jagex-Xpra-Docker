@@ -15,10 +15,9 @@ spec:
     spec:
       containers:
       - name: jagex
-        image: jamflex:latest
+        image: ghcr.io/nolekev1214/jamflex:0.2.0
         ports:
         - containerPort: 10000
-        imagePullPolicy: Never
         livenessProbe:
           httpGet:
             path: /
@@ -27,11 +26,16 @@ spec:
           periodSeconds: 15
         securityContext:
           privileged: true
+        env:
+          - name: XPRA_PASSWORD
+            value: ###ZARF_VAR_XPRA_PASSWORD###
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: jagex-service
+  labels:
+    zarf.dev/connect-name: jamflex
 spec:
   type: NodePort
   selector:
@@ -39,4 +43,4 @@ spec:
   ports:
     - port: 80
       targetPort: 10000
-      nodePort: 30000
+      nodePort: ###ZARF_VAR_JAMFLEX_NODEPORT_PORT###
