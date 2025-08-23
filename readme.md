@@ -4,7 +4,7 @@
 The username is root and the password is influenced by the `XPRA_PASSWORD` environment variable.
 
 # Running the Zarf Package
-`zarf package deploy zarf-package-jamflex-amd64-0.2.0.tar.zst`\
+`zarf package deploy oci://ghcr.io/nolekev1214/jamflex-zarf:0.2.0`\
 `zarf connect jamflex`
 
 This is the preferred way to run the application as it leverages kubernetes in order to have high uptime.
