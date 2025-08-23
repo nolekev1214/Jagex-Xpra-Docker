@@ -16,6 +16,9 @@ The username is root and the password is influenced by the `XPRA_PASSWORD` envir
 This is the preferred way to run the application as it leverages kubernetes in order to have high uptime.
 The username is root and the password is set during the zarf package deployment.
 
+# Removing the Zarf Package
+`zarf package remove jamflex-zarf`
+
 # Building Container Image
 `docker build -t=jamflex:latest .`
 
