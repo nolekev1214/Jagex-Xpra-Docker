@@ -1,4 +1,10 @@
-# Running
+# Prerequisites
+* Docker or other container engine
+* (Optional) Kubernetes Instance with working `kubectl`
+* (Optional) Zarf installation with `zarf init` already ran
+
+
+# Running OCI Container
 `docker run -d -p 8080:10000 -e XPRA_PASSWORD="password" --privileged ghcr.io/nolekev1214/jamflex:latest`
 
 The username is root and the password is influenced by the `XPRA_PASSWORD` environment variable.
@@ -8,6 +14,7 @@ The username is root and the password is influenced by the `XPRA_PASSWORD` envir
 `zarf connect jamflex`
 
 This is the preferred way to run the application as it leverages kubernetes in order to have high uptime.
+The username is root and the password is set during the zarf package deployment.
 
 # Building Container Image
 `docker build -t=jamflex:latest .`
