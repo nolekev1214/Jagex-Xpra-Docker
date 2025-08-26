@@ -9,6 +9,11 @@
 
 The username is root and the password is influenced by the `XPRA_PASSWORD` environment variable.
 
+# Running the Kubernetes Manifest
+`kubectl apply -f manifest.yaml`
+
+The username is root and the password is influenced by the `XPRA_PASSWORD` environment variable located in the `manifest.yaml` file.
+
 # Running the Zarf Package
 `zarf package deploy oci://ghcr.io/nolekev1214/jamflex-zarf:0.2.0`\
 `zarf connect jamflex`

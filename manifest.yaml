@@ -28,7 +28,7 @@ spec:
           privileged: true
         env:
           - name: XPRA_PASSWORD
-            value: ###ZARF_VAR_XPRA_PASSWORD###
+            value: "osrs"
 ---
 apiVersion: v1
 kind: Service
@@ -43,4 +43,4 @@ spec:
   ports:
     - port: 80
       targetPort: 10000
-      nodePort: ###ZARF_VAR_JAMFLEX_NODEPORT_PORT###
+      nodePort: 30000
