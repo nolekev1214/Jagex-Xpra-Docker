@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jagex-deployment
+  labels:
+    app: jagex
+spec:
+  selector:
+    matchLabels:
+      app: jagex
+  template:
+    metadata:
+      labels:
+        app: jagex
+    spec:
+      containers:
+      - name: jagex
+        image: ghcr.io/nolekev1214/jamflex:0.2.0
+        ports:
+        - containerPort: 10000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 10000
+          initialDelaySeconds: 60
+          periodSeconds: 15
+        securityContext:
+          privileged: true
+        env:
+          - name: XPRA_PASSWORD
+            value: ###ZARF_VAR_XPRA_PASSWORD###
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jagex-service
+  labels:
+    zarf.dev/connect-name: jamflex
+spec:
+  type: NodePort
+  selector:
+    app: jagex
+  ports:
+    - port: 80
+      targetPort: 10000
+      nodePort: ###ZARF_VAR_JAMFLEX_NODEPORT_PORT###

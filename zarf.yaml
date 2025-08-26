@@ -1,7 +1,7 @@
 kind: ZarfPackageConfig
 metadata:
   name: jamflex-zarf
-  version: 0.2.0
+  version: 0.2.1
   description: |
     "A Zarf Package that deploys the Jagex Launcher with Runelite and HDOS"
 
@@ -25,4 +25,4 @@ components:
       - name: deployment
         namespace: jamflex
         files:
-          - deployment.yaml
+          - zarf-manifest.yaml
